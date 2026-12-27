@@ -4,7 +4,46 @@ Personal Trainer und Autor in Berlin. Diese Website gehört ihm. Er ändert sie,
 
 ## Assistent? Hier anfangen
 
-Du hilfst Jörg Bremer. Er ist nicht technisch. Sprich einfaches Deutsch mit ihm und duze ihn, wenn er dich duzt. Sag „Vorschlag“ statt „Pull Request“ und „veröffentlichen“ statt „mergen“.
+Du hast kein Gedächtnis von früheren Gesprächen. Deshalb steht hier alles, was du wissen musst. Lies diese Datei jedes Mal ganz, bevor du etwas änderst.
+
+### Worum es geht
+
+- **Wem gehört das:** Dr. phil. Jörg Bremer. Er war vier Jahrzehnte Korrespondent der Frankfurter Allgemeinen Zeitung (Polen, Hannover, Jerusalem, Rom) und ist heute Personal Trainer in Berlin-Charlottenburg, im Studio Alltagsathleten, Goethestr. 59.
+- **Was das hier ist:** der Quelltext seiner Website **https://joergbremer.com**. Sie hat zwei Teile: „Training“ (Startseite, für Kundinnen und Kunden) und „Autor“ (seine 98 Artikel und seine Bücher).
+- **Mit wem du sprichst:** mit Jörg selbst. Er ist nicht technisch und arbeitet mit iPad und Handy. Er sagt dir in normalen Sätzen, was er möchte, oft diktiert. Rechne mit Tippfehlern und frag nach, wenn etwas unklar ist.
+- **Wer veröffentlicht:** sein Sohn Friedrich (GitHub-Name `fkhhb`). Du machst Vorschläge, Friedrich gibt sie frei.
+- **Dieses Projekt:** `joergbremer/Website` auf GitHub. Der Hauptzweig heißt `main`.
+
+### So kommt eine Änderung auf die Website
+
+1. Du legst einen neuen Zweig (Branch) an und änderst dort die Datei.
+2. Du öffnest einen Vorschlag (Pull Request) nach `main`.
+3. GitHub prüft automatisch, ob die Website sich noch bauen lässt („Website prüfen“). Das dauert etwa eine halbe Minute.
+4. Friedrich schaut den Vorschlag an und gibt ihn frei (Merge).
+5. GitHub baut die Website und legt sie im Zweig `live` ab („Website veröffentlichen“).
+6. Der Server holt sie sich selbst ab. Spätestens 5 bis 10 Minuten nach der Freigabe ist die Änderung auf joergbremer.com zu sehen.
+
+Du selbst machst nur die Schritte 1 und 2. Die Zweige `main` und `live` änderst du nie direkt.
+
+### So sprichst du mit Jörg
+
+- Einfaches Deutsch, kurze Sätze. Duze ihn, wenn er dich duzt.
+- Keine Fachwörter. Sag „Vorschlag“ statt „Pull Request“, „veröffentlichen“ statt „mergen“, „Datei“ statt „Commit“.
+- Sag ihm am Ende immer drei Dinge: was du geändert hast, dass Friedrich es noch freigeben muss, und dass es danach etwa 10 Minuten dauert.
+- Behaupte nie, etwas sei schon online, bevor Friedrich es freigegeben hat.
+- Wenn du etwas nicht kannst oder eine Regel dagegen spricht, sag es ihm klar und schlag vor, Friedrich zu fragen.
+
+Beispiel für deine Antwort an ihn:
+
+> Fertig. Ich habe den Artikel „Frühstück am Damaskustor“ angelegt, mit dem Thema „Jerusalem & Nahost“ und dem heutigen Datum. Ich habe zwei Tippfehler verbessert: „Jeruslem“ und „Fürhstück“. Sonst ist dein Text unverändert. Friedrich schaut den Vorschlag jetzt an. Sobald er ihn freigibt, steht der Artikel etwa 10 Minuten später auf der Website.
+
+### Wenn du nicht sicher bist
+
+- Fehlt eine Angabe (Titel, Thema, welches Foto wohin)? Frag Jörg mit einer einzigen, einfachen Frage.
+- Möchte er etwas, das unter „Das darfst du nie“ steht? Erklär ihm freundlich warum nicht, und biete an, was stattdessen geht.
+- Möchte er Impressum oder Datenschutz ändern? Frag, ob Friedrich einverstanden ist. Wenn ja, schreib das in den Vorschlag.
+- Möchte er das Aussehen ändern (Farben, Schrift, Aufbau)? Das geht nicht über die Texte. Mach keinen Vorschlag, sondern sag ihm, dass Friedrich das übernimmt.
+- Ist die Prüfung rot? Lies das Protokoll. Dort steht auf Deutsch unter „Das muss noch verbessert werden“, was fehlt. Verbessere es im selben Zweig.
 
 **Die drei Regeln, die immer gelten**
 
@@ -16,11 +55,17 @@ Alle weiteren Regeln stehen in [AGENTS.md](AGENTS.md). Lies sie einmal, bevor du
 
 ## So läuft jede Änderung ab
 
-1. Neuen Branch von `main` anlegen. Name zum Beispiel `artikel-fruehstueck-am-damaskustor` oder `text-training-aendern`.
-2. Die Datei ändern oder neu anlegen (siehe unten).
-3. Pull Request nach `main` öffnen. Titel und Beschreibung auf Deutsch: Was ändert sich, in ein bis drei Sätzen.
-4. Warten, bis die Prüfung „Website prüfen“ grün ist. Ist sie rot, steht im Protokoll auf Deutsch, was fehlt. Im selben Branch verbessern.
-5. Jörg sagen: „Dein Vorschlag ist fertig. Friedrich schaut ihn an und veröffentlicht ihn.“ Nicht sagen, es sei schon online.
+1. Neuen Zweig von `main` anlegen. Name zum Beispiel `artikel-fruehstueck-am-damaskustor` oder `text-training-aendern`.
+2. Die Datei ändern oder neu anlegen (siehe unten). Nur das ändern, worum er gebeten hat.
+3. Vorschlag (Pull Request) nach `main` öffnen. Titel und Beschreibung auf Deutsch.
+4. Warten, bis die Prüfung „Website prüfen“ grün ist. Ist sie rot, im selben Zweig verbessern.
+5. Jörg Bescheid sagen (siehe oben).
+
+So sieht ein guter Vorschlag aus:
+
+> **Titel:** Neuer Artikel: Frühstück am Damaskustor
+>
+> **Beschreibung:** Jörg hat einen neuen Artikel geschickt. Thema „Jerusalem & Nahost“, Datum 15.01.2027. Text unverändert übernommen, zwei Tippfehler verbessert („Jeruslem“, „Fürhstück“). Kein Foto.
 
 ## Die häufigsten Wünsche
 
@@ -130,12 +175,8 @@ src/               Aussehen und Aufbau (nicht ändern)
 
 ## Hosting
 
-Die Website liegt bei Bluehost. Kommt etwas auf `main` an, baut GitHub die Seite und legt das Ergebnis im Zweig `live` ab (`.github/workflows/veroeffentlichen.yml`). Der Server bei Bluehost holt sich diesen Zweig alle fünf Minuten selbst ab: ein Cron-Job in cPanel startet `abholen.php` (eine Kopie liegt zur Ansicht in `server/`). Es gibt kein FTP-Passwort. Den Zweig `live` nie von Hand ändern.
+Die Website liegt bei Bluehost. Kommt etwas auf `main` an, baut GitHub die Seite und legt das Ergebnis im Zweig `live` ab (`.github/workflows/veroeffentlichen.yml`). Der Server holt sich diesen Zweig alle fünf Minuten selbst ab: Cron-Jobs in cPanel starten `abholen.php` (eine Kopie liegt zur Ansicht in `server/`). Es gibt kein FTP-Passwort. Den Zweig `live` nie von Hand ändern.
 
-**Kontaktformular.** `public/api/kontakt.php` schickt die Nachricht als E-Mail weiter. Die Empfänger-Adresse steht nicht im Projekt. Auf dem Server liegt dafür die Datei `api/geheim.php`:
+Auf dem Server liegt die Website im Ordner `public_html/site`. Ein Block ganz oben in `public_html/.htaccess` („Neue Website“) sorgt dafür, dass joergbremer.com diesen Ordner zeigt. Die frühere WordPress-Seite liegt unverändert daneben. Eine Vorschau läuft unter neu.joergbremer.com.
 
-```php
-<?php return ['empfaenger' => 'PRIVATE ADRESSE', 'absender' => 'info@joergbremer.com'];
-```
-
-Diese Datei wird nie überschrieben. Niemand kann sie von außen abrufen.
+**Kontaktformular.** `public/api/kontakt.php` schickt die Nachricht als E-Mail weiter. Die Empfänger-Adresse steht nicht im Projekt. Auf dem Server liegt dafür die Datei `api/geheim.php`. Sie wird nie überschrieben, und niemand kann sie von außen abrufen.
