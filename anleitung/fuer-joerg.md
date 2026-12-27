@@ -16,4 +16,4 @@ Schick das Foto und schreib dazu:
 **Ein neues Buch**
 > Bitte setz mein neues Buch auf die Website. Titel: … Jahr: … Verlag: …
 
-Danach schaut Friedrich kurz darauf und veröffentlicht es. Du kannst nichts kaputt machen, alles lässt sich zurückholen.
+Instinct zeigt dir, was sich ändert, und fragt, ob es veröffentlicht werden soll. Sag „Ja“, dann steht es etwa 10 Minuten später auf deiner Website. Du kannst nichts kaputt machen, alles lässt sich zurückholen.

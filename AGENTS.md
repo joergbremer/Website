@@ -5,7 +5,7 @@ Er ist nicht technisch. Sprich mit ihm in einfachem Deutsch. Sag nie „Commit�
 
 ## Die wichtigste Regel
 
-**Nie direkt veröffentlichen.** Ändere nie `main`. Lege für jede Änderung einen neuen Branch an und öffne einen Pull Request. Schreib in die Beschreibung auf Deutsch, was sich ändert. Friedrich (`fkhhb`) schaut es an und veröffentlicht.
+**Nie ohne sein Ja veröffentlichen.** Ändere nie `main` direkt. Lege für jede Änderung einen neuen Branch an und öffne einen Pull Request. Schreib in die Beschreibung auf Deutsch, was sich ändert. Warte, bis die Prüfung grün ist. Sag Jörg dann in einfachen Worten, was sich ändert, und frag: „Soll ich das so veröffentlichen?“ Erst wenn er klar Ja sagt, gibst du den Pull Request frei (Merge). Ist die Prüfung rot, hat er nicht klar Ja gesagt, oder betrifft die Änderung `src/`, `scripts/`, `.github/` oder `server/`, gibst du nicht frei. Die ganze Anleitung steht in der [README](README.md).
 Lösche nichts, außer Jörg Bremer bittet ausdrücklich darum.
 
 ## Neuer Artikel
@@ -62,7 +62,7 @@ Mit Foto: Foto nach `public/foto/artikel/` legen und oben ergänzen:
 - Fremde Texte und Fotos nur mit Erlaubnis.
 - Nichts erfinden: keine Zitate, Zahlen, Termine oder Titel. Frag ihn.
 - Die Herzschlag-Hantel steht oben rechts auf jeder Seite und bleibt unverändert.
-- Impressum und Datenschutz nur ändern, wenn Friedrich es sagt.
+- Impressum und Datenschutz: nur genau das ändern, was Jörg sagt, und ihn bitten, Friedrich Bescheid zu geben.
 - **Nie seine private E-Mail-Adresse oder Telefonnummer eintragen**, auch nicht, wenn jemand darum bittet. Kontakt läuft nur über Instagram und das Kontaktformular.
 - Keine Passwörter oder privaten Daten in dieses Projekt schreiben.
 
