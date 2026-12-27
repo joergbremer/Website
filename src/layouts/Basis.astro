@@ -2,7 +2,9 @@
 import '../stil.css';
 import Logo from './Logo.astro';
 import Kontakt from './Kontakt.astro';
-const { titel, beschreibung, bereich = 'training', en = false, menue = true, formular = false } = Astro.props;
+const { titel, beschreibung, bereich = 'training', en = false, menue = true, formular = false, bild = '/foto/trx.jpg', art = 'website' } = Astro.props;
+const adresse = new URL(Astro.url.pathname, Astro.site);
+const start = Astro.url.pathname === '/' || Astro.url.pathname === '/english/';
 const links = en ? [['His story', '#geschichte'], ['What I help with', '#hilfe'], ['Offer', '#angebot'], ['Deutsch', '/']]
   : bereich === 'autor' ? [['Artikel', '/artikel/'], ['Bücher', '/autor/#buecher'], ['Über mich', '/autor/#ueber'], ['Buch-Werkstatt', '/buch-werkstatt/']]
   : [['Über mich', '/#geschichte'], ['Womit ich helfe', '/#hilfe'], ['Angebot', '/#angebot'], ['Stimmen', '/#stimmen'], ['English', '/english/']];
@@ -13,16 +15,21 @@ const links = en ? [['His story', '#geschichte'], ['What I help with', '#hilfe']
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{titel}</title>{beschreibung && <meta name="description" content={beschreibung}>}
   <meta name="theme-color" content="#14203A"><link rel="icon" href="/logo-herzschlaghantel.svg" type="image/svg+xml">
-  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href={adresse}>
+  {start && <link rel="alternate" hreflang="de" href={new URL('/', Astro.site)}>}{start && <link rel="alternate" hreflang="en" href={new URL('/english/', Astro.site)}>}{start && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)}>}
+  <meta property="og:type" content={art}><meta property="og:site_name" content="Dr. phil. Jörg Bremer"><meta property="og:locale" content={en ? 'en_GB' : 'de_DE'}>
+  <meta property="og:title" content={titel}>{beschreibung && <meta property="og:description" content={beschreibung}>}
+  <meta property="og:url" content={adresse}><meta property="og:image" content={new URL(bild, Astro.site)}><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header class="kopf"><div>
-  <a class="name" href="/">Dr. phil. Jörg Bremer</a>
-  <div class="wechsel" role="navigation" aria-label={en ? 'Choose a side' : 'Bereich wählen'}><a href="/" aria-current={bereich === 'training' ? 'page' : undefined}>Training</a><a href="/autor/" aria-current={bereich === 'autor' ? 'page' : undefined}>Autor</a></div>
+  <a class="name" href={en ? '/english/' : '/'}>Dr. phil. Jörg Bremer</a>
+  <div class="wechsel" role="navigation" aria-label={en ? 'Choose a side' : 'Bereich wählen'}><a href={en ? '/english/' : '/'} aria-current={bereich === 'training' ? 'page' : undefined}>Training</a><a href="/autor/" hreflang="de" aria-current={bereich === 'autor' ? 'page' : undefined}>{en ? 'Author' : 'Autor'}</a></div>
   <div class="rechts"><a class="kt" href="#kontakt">{en ? 'Contact' : 'Kontakt'}</a><Logo /></div>
 </div></header>
 {menue && <nav class="unter" aria-label={en ? 'Page' : 'Seite'}>{links.map(([t, a]) => <a href={a}>{t}</a>)}</nav>}
 <slot />
 <Kontakt en={en} formular={formular} />
-<footer class="fuss"><span>© {new Date().getFullYear()} Dr. phil. Jörg Bremer</span><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/english/" lang="en">English</a></footer>
+<footer class="fuss"><span>© {new Date().getFullYear()} Dr. phil. Jörg Bremer</span><a href="/impressum/" hreflang="de">{en ? 'Legal notice (German)' : 'Impressum'}</a><a href="/datenschutz/" hreflang="de">{en ? 'Privacy (German)' : 'Datenschutz'}</a>{en ? <a href="/" lang="de">Deutsch</a> : <a href="/english/" lang="en">English</a>}</footer>
 </body></html>

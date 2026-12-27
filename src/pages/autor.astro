@@ -7,7 +7,7 @@ const { Content: Projekt } = await render(await getEntry('seiten', 'buchprojekt'
 const mit = buecher.filter((b) => b.umschlag), ohne = buecher.filter((b) => !b.umschlag);
 const [erster, ...rest] = artikel;
 ---
-<Basis titel="Artikel und Bücher | Dr. phil. Jörg Bremer" beschreibung={t.start.text} bereich="autor" formular>
+<Basis titel="Artikel und Bücher | Dr. phil. Jörg Bremer" beschreibung={t.start.text} bereich="autor" bild="/foto/zeitung.jpg" formular>
 <main>
   <section class="auf"><div><h1>{t.start.ueberschrift}</h1><p>{t.start.text}</p><a class="knopf" href="/artikel/">{t.start.knopf}</a></div><figure><img src={t.start.foto} alt="Jörg Bremer mit Brille und Schal beim Zeitunglesen" style="object-position:62% 50%"></figure></section>
   <section class="breit" id="artikel"><h2>Neue Artikel</h2><div class="art"><a class="erst" href={`/${erster.id}/`}><figure><img src={erster.data.bild ?? '/foto/cafe.jpg'} alt={erster.data.bild ? (erster.data.bildtext ?? '') : 'Jörg Bremer lacht in einem Café'} loading="lazy" style="object-position:45% 25%"></figure><h3>{erster.data.titel}</h3><p class="leise">{erster.data.thema}, {datum(erster.data.datum)}</p></a>
