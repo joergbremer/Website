@@ -1,7 +1,7 @@
 name: Website veröffentlichen
 # Baut die Website, sobald etwas auf main ankommt, und legt das Ergebnis im Zweig "live" ab.
 # Der Server bei Bluehost holt sich diesen Zweig alle paar Minuten selbst ab.
-# So liegt nirgends ein Passwort.
+# Sind FTP-Zugangsdaten als Geheimnisse hinterlegt, lädt GitHub die Seite zusätzlich sofort selbst hoch.
 on:
   push: { branches: [main] }
   workflow_dispatch:
@@ -10,6 +10,7 @@ concurrency: { group: veroeffentlichen, cancel-in-progress: false }
 jobs:
   bauen:
     runs-on: ubuntu-latest
+    env: { FTP_SERVER: "${{ secrets.FTP_SERVER }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,3 +29,19 @@ jobs:
           git add -A
           git commit -q -m "Stand von ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
+      # Sind die vier Zugangsdaten als Geheimnisse hinterlegt (Settings → Secrets and variables → Actions),
+      # lädt GitHub die Seite sofort selbst zu Bluehost hoch. Sonst holt der Server sie sich ab.
+      - name: Direkt zu Bluehost hochladen
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_BENUTZER }}
+          password: ${{ secrets.FTP_PASSWORT }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_ORDNER }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/geheim.php

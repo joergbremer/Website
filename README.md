@@ -190,7 +190,9 @@ src/               Aussehen und Aufbau (nicht ändern)
 
 ## Hosting
 
-Die Website liegt bei Bluehost. Kommt etwas auf `main` an, baut GitHub die Seite und legt das Ergebnis im Zweig `live` ab (`.github/workflows/veroeffentlichen.yml`). Der Server holt sich diesen Zweig alle fünf Minuten selbst ab: Cron-Jobs in cPanel starten `abholen.php` (eine Kopie liegt zur Ansicht in `server/`). Es gibt kein FTP-Passwort. Den Zweig `live` nie von Hand ändern.
+Die Website liegt bei Bluehost. Kommt etwas auf `main` an, baut GitHub die Seite und legt das Ergebnis im Zweig `live` ab (`.github/workflows/veroeffentlichen.yml`). Der Server holt sich diesen Zweig alle fünf Minuten selbst ab: Cron-Jobs in cPanel starten `abholen.php` (eine Kopie liegt zur Ansicht in `server/`). Den Zweig `live` nie von Hand ändern.
+
+Schneller und unabhängig davon: Stehen bei GitHub unter Settings → Secrets and variables → Actions die vier Geheimnisse `FTP_SERVER`, `FTP_BENUTZER`, `FTP_PASSWORT` und `FTP_ORDNER`, lädt GitHub die Seite nach jeder Freigabe sofort selbst zu Bluehost hoch. Die Zugangsdaten sind dort verschlüsselt, niemand kann sie auslesen, auch kein Assistent.
 
 Auf dem Server liegt die Website im Ordner `public_html/site`. Ein Block ganz oben in `public_html/.htaccess` („Neue Website“) sorgt dafür, dass joergbremer.com diesen Ordner zeigt. Die frühere WordPress-Seite liegt unverändert daneben. Eine Vorschau läuft unter neu.joergbremer.com.
 
