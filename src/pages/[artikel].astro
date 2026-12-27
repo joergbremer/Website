@@ -10,7 +10,7 @@ const { a, neuer, aelter } = Astro.props;
 const { Content } = await render(a);
 const kurz = a.body.replace(/[*_#>\[\]]|\(http[^)]*\)/g, '').replace(/\s+/g, ' ').trim().slice(0, 155);
 ---
-<Basis titel={`${a.data.titel} | Jörg Bremer`} beschreibung={kurz} bereich="autor">
+<Basis titel={`${a.data.titel} | Jörg Bremer`} beschreibung={kurz} bereich="autor" art="article" bild={a.data.bild || '/foto/zeitung.jpg'}>
 <main><article class="artikel"><h1>{a.data.titel}</h1><p class="leise">{datum(a.data.datum)}, {a.data.thema}</p>
   {a.data.bild && <figure><img src={a.data.bild} alt={a.data.bildtext ?? ''}>{a.data.bildtext && <figcaption>{a.data.bildtext}</figcaption>}</figure>}
   <Content />

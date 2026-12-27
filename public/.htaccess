@@ -21,6 +21,11 @@ Require all denied
 </Files>
 
 <IfModule mod_headers.c>
+# Seiten nie aus einem Zwischenspeicher zeigen, damit Änderungen sofort sichtbar sind
+<FilesMatch "\.(html|txt|xml)$">
+Header set Cache-Control "no-cache, must-revalidate"
+Header set X-Accel-Expires "0"
+</FilesMatch>
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
 Header set X-Frame-Options "SAMEORIGIN"

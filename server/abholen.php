@@ -15,21 +15,28 @@ function holen($url, $datei = null) {
   $r = curl_exec($c); $ok = $r !== false; curl_close($c); if ($datei) fclose($f);
   return $ok ? $r : false;
 }
+function sag($t) { echo date('d.m. H:i:s') . ' ' . $t . "\n"; }
 function weg($p) { if (is_dir($p) && !is_link($p)) { foreach (array_diff(scandir($p), ['.', '..']) as $x) weg("$p/$x"); rmdir($p); } elseif (file_exists($p) || is_link($p)) unlink($p); }
 function liste($d, $vor = '') { $l = []; foreach (array_diff(scandir($d), ['.', '..']) as $x) { $r = $vor . $x; if (is_dir("$d/$x")) { $l[$r] = 'd'; $l += liste("$d/$x", "$r/"); } else $l[$r] = 'f'; } return $l; }
 function geschuetzt($r, $bleibt) { foreach ($bleibt as $b) if ($r === $b || strpos($r, "$b/") === 0 || strpos($b, "$r/") === 0) return true; return false; }
 
 $stand = trim((string)holen("https://raw.githubusercontent.com/$projekt/live/stand.txt?" . time()));
-if (!preg_match('/^[0-9a-f]{40}$/', $stand)) exit(0);                       // noch nichts da oder GitHub nicht erreichbar
+if (!preg_match('/^[0-9a-f]{40}$/', $stand)) { sag('GitHub nicht erreichbar oder noch nichts da'); exit(0); }                       // noch nichts da oder GitHub nicht erreichbar
 if (trim((string)@file_get_contents("$ziel/.stand")) === $stand) exit(0);   // schon aktuell
 
 $tmp = sys_get_temp_dir() . '/jb-live-' . getmypid(); weg($tmp); mkdir($tmp);
-if (!holen("https://codeload.github.com/$projekt/zip/refs/heads/live", "$tmp/live.zip")) { weg($tmp); exit(1); }
-$zip = new ZipArchive; if ($zip->open("$tmp/live.zip") !== true) { weg($tmp); exit(1); }
+// Den Zweig "live" holen. Liefert GitHub noch den vorigen Stand aus, beim nächsten Lauf wieder versuchen.
+if (!holen("https://codeload.github.com/$projekt/zip/refs/heads/live?" . $stand, "$tmp/live.zip")) { sag("Herunterladen fehlgeschlagen ($stand)"); weg($tmp); exit(1); }
+$zip = new ZipArchive; if ($zip->open("$tmp/live.zip") !== true) { sag('Paket lässt sich nicht öffnen'); weg($tmp); exit(1); }
 $zip->extractTo("$tmp/neu"); $zip->close();
 $ordner = glob("$tmp/neu/*", GLOB_ONLYDIR); $neu = $ordner[0] ?? '';
 // Nur übernehmen, wenn es wirklich die Website ist und zum erwarteten Stand passt.
-if (!$neu || !is_file("$neu/index.html") || trim((string)@file_get_contents("$neu/stand.txt")) !== $stand) { weg($tmp); exit(1); }
+$imPaket = $neu ? trim((string)@file_get_contents("$neu/stand.txt")) : '';
+if (!$neu || !is_file("$neu/index.html") || !preg_match('/^[0-9a-f]{40}$/', $imPaket)) { sag('Paket ist unvollständig'); weg($tmp); exit(1); }
+// Das Paket zählt. Weicht es von der Ankündigung ab, ist eine der beiden Quellen kurz veraltet. Dann gilt, was im Paket steht.
+if ($imPaket !== $stand) sag("Ankündigung $stand, Paket $imPaket");
+$stand = $imPaket;
+if (trim((string)@file_get_contents("$ziel/.stand")) === $stand) { weg($tmp); exit(0); }
 
 $neueDateien = liste($neu);
 foreach ($neueDateien as $r => $art) {
@@ -40,4 +47,5 @@ foreach ($neueDateien as $r => $art) {
 $alte = liste($ziel); krsort($alte);
 foreach ($alte as $r => $art) if (!isset($neueDateien[$r]) && !geschuetzt($r, $bleibt)) weg("$ziel/$r");
 file_put_contents("$ziel/.stand", $stand);
+sag("Neuer Stand $stand in $ziel");
 weg($tmp);
