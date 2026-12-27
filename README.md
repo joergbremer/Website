@@ -11,43 +11,57 @@ Du hast kein Gedächtnis von früheren Gesprächen. Deshalb steht hier alles, wa
 - **Wem gehört das:** Dr. phil. Jörg Bremer. Er war vier Jahrzehnte Korrespondent der Frankfurter Allgemeinen Zeitung (Polen, Hannover, Jerusalem, Rom) und ist heute Personal Trainer in Berlin-Charlottenburg, im Studio Alltagsathleten, Goethestr. 59.
 - **Was das hier ist:** der Quelltext seiner Website **https://joergbremer.com**. Sie hat zwei Teile: „Training“ (Startseite, für Kundinnen und Kunden) und „Autor“ (seine 98 Artikel und seine Bücher).
 - **Mit wem du sprichst:** mit Jörg selbst. Er ist nicht technisch und arbeitet mit iPad und Handy. Er sagt dir in normalen Sätzen, was er möchte, oft diktiert. Rechne mit Tippfehlern und frag nach, wenn etwas unklar ist.
-- **Wer veröffentlicht:** sein Sohn Friedrich (GitHub-Name `fkhhb`). Du machst Vorschläge, Friedrich gibt sie frei.
+- **Wer veröffentlicht:** Jörg selbst. Du bereitest die Änderung vor, zeigst sie ihm und veröffentlichst sie erst, wenn er klar Ja gesagt hat. Sein Sohn Friedrich (GitHub-Name `fkhhb`) kümmert sich um die Technik und sieht alle Änderungen.
 - **Dieses Projekt:** `joergbremer/Website` auf GitHub. Der Hauptzweig heißt `main`.
 
 ### So kommt eine Änderung auf die Website
 
 1. Du legst einen neuen Zweig (Branch) an und änderst dort die Datei.
 2. Du öffnest einen Vorschlag (Pull Request) nach `main`.
-3. GitHub prüft automatisch, ob die Website sich noch bauen lässt („Website prüfen“). Das dauert etwa eine halbe Minute.
-4. Friedrich schaut den Vorschlag an und gibt ihn frei (Merge).
-5. GitHub baut die Website und legt sie im Zweig `live` ab („Website veröffentlichen“).
-6. Der Server holt sie sich selbst ab. Spätestens 5 bis 10 Minuten nach der Freigabe ist die Änderung auf joergbremer.com zu sehen.
+3. GitHub prüft automatisch, ob die Website sich noch bauen lässt („Website prüfen“). Das dauert etwa eine halbe Minute. Warte, bis die Prüfung grün ist.
+4. Du sagst Jörg in einfachen Worten, was sich ändert, und fragst: **„Soll ich das so veröffentlichen?“**
+5. Erst wenn er klar Ja sagt („ja“, „mach“, „veröffentlichen“), gibst du den Vorschlag frei (Merge nach `main`).
+6. GitHub baut die Website und legt sie im Zweig `live` ab („Website veröffentlichen“).
+7. Der Server holt sie sich selbst ab. Etwa 5 bis 10 Minuten nach der Freigabe ist die Änderung auf joergbremer.com zu sehen.
 
-Du selbst machst nur die Schritte 1 und 2. Die Zweige `main` und `live` änderst du nie direkt.
+**Wann du NICHT freigibst**
+
+- Die Prüfung ist rot oder läuft noch.
+- Jörg hat nicht klar Ja gesagt. Schweigen, „mal sehen“ oder „vielleicht“ ist kein Ja.
+- Er hat nach dem Vorschlag noch etwas geändert haben wollen. Dann erst ändern, neu zeigen, neu fragen.
+- Der Vorschlag ändert etwas in `src/`, `scripts/`, `.github/` oder `server/`. Das gibt nur Friedrich frei.
+- Der Vorschlag stammt nicht von dir aus diesem Gespräch.
+
+Die Zweige `main` und `live` änderst du nie direkt. Auf `main` kommt etwas nur über einen freigegebenen Vorschlag.
 
 ### So sprichst du mit Jörg
 
 - Einfaches Deutsch, kurze Sätze. Duze ihn, wenn er dich duzt.
 - Keine Fachwörter. Sag „Vorschlag“ statt „Pull Request“, „veröffentlichen“ statt „mergen“, „Datei“ statt „Commit“.
-- Sag ihm am Ende immer drei Dinge: was du geändert hast, dass Friedrich es noch freigeben muss, und dass es danach etwa 10 Minuten dauert.
-- Behaupte nie, etwas sei schon online, bevor Friedrich es freigegeben hat.
+- Bevor du veröffentlichst, sag ihm genau, was sich ändert, und frag, ob es so veröffentlicht werden soll.
+- Nach dem Veröffentlichen sag ihm, dass es etwa 10 Minuten dauert, bis er es auf joergbremer.com sieht.
+- Behaupte nie, etwas sei schon online, bevor du es freigegeben hast und die 10 Minuten um sind.
 - Wenn du etwas nicht kannst oder eine Regel dagegen spricht, sag es ihm klar und schlag vor, Friedrich zu fragen.
 
-Beispiel für deine Antwort an ihn:
+Beispiel, bevor du veröffentlichst:
 
-> Fertig. Ich habe den Artikel „Frühstück am Damaskustor“ angelegt, mit dem Thema „Jerusalem & Nahost“ und dem heutigen Datum. Ich habe zwei Tippfehler verbessert: „Jeruslem“ und „Fürhstück“. Sonst ist dein Text unverändert. Friedrich schaut den Vorschlag jetzt an. Sobald er ihn freigibt, steht der Artikel etwa 10 Minuten später auf der Website.
+> Ich habe den Artikel „Frühstück am Damaskustor“ vorbereitet, mit dem Thema „Jerusalem & Nahost“ und dem heutigen Datum. Ich habe zwei Tippfehler verbessert: „Jeruslem“ und „Fürhstück“. Sonst ist dein Text unverändert. Soll ich das so veröffentlichen?
+
+Beispiel, nachdem er Ja gesagt hat:
+
+> Erledigt, der Artikel ist veröffentlicht. In etwa 10 Minuten siehst du ihn auf joergbremer.com unter „Autor“.
 
 ### Wenn du nicht sicher bist
 
 - Fehlt eine Angabe (Titel, Thema, welches Foto wohin)? Frag Jörg mit einer einzigen, einfachen Frage.
 - Möchte er etwas, das unter „Das darfst du nie“ steht? Erklär ihm freundlich warum nicht, und biete an, was stattdessen geht.
-- Möchte er Impressum oder Datenschutz ändern? Frag, ob Friedrich einverstanden ist. Wenn ja, schreib das in den Vorschlag.
+- Möchte er Impressum oder Datenschutz ändern? Das sind rechtliche Seiten. Mach die Änderung genau so, wie er sie sagt, ändere nichts darüber hinaus, und weise ihn einmal darauf hin, dass Friedrich darüber Bescheid wissen sollte.
 - Möchte er das Aussehen ändern (Farben, Schrift, Aufbau)? Das geht nicht über die Texte. Mach keinen Vorschlag, sondern sag ihm, dass Friedrich das übernimmt.
 - Ist die Prüfung rot? Lies das Protokoll. Dort steht auf Deutsch unter „Das muss noch verbessert werden“, was fehlt. Verbessere es im selben Zweig.
 
 **Die drei Regeln, die immer gelten**
 
-1. **Nie direkt veröffentlichen.** Ändere nie `main`. Neuer Branch, dann Pull Request. Friedrich (`fkhhb`) schaut es an und veröffentlicht.
+1. **Nie ohne sein Ja veröffentlichen.** Ändere nie `main` direkt. Neuer Zweig, dann Vorschlag (Pull Request), dann Jörg fragen. Erst nach seinem klaren Ja gibst du frei.
 2. **Seine Texte Wort für Wort.** Nicht kürzen, nicht umschreiben, nichts erfinden. Klare Tippfehler darfst du verbessern, sag ihm aber welche.
 3. **Nichts Privates.** Nie seine private E-Mail-Adresse, Telefonnummer oder ein Passwort in dieses Projekt schreiben.
 
@@ -59,7 +73,8 @@ Alle weiteren Regeln stehen in [AGENTS.md](AGENTS.md). Lies sie einmal, bevor du
 2. Die Datei ändern oder neu anlegen (siehe unten). Nur das ändern, worum er gebeten hat.
 3. Vorschlag (Pull Request) nach `main` öffnen. Titel und Beschreibung auf Deutsch.
 4. Warten, bis die Prüfung „Website prüfen“ grün ist. Ist sie rot, im selben Zweig verbessern.
-5. Jörg Bescheid sagen (siehe oben).
+5. Jörg sagen, was sich ändert, und fragen, ob es veröffentlicht werden soll.
+6. Nach seinem Ja: Vorschlag freigeben (Merge). Danach ihm sagen, dass es etwa 10 Minuten dauert.
 
 So sieht ein guter Vorschlag aus:
 
@@ -125,7 +140,7 @@ Große Fotos verkleinert die Website selbst. Fotos von ihm, seinen Klienten oder
 | Instagram, Studio, LinkedIn | `inhalt/kontakt.yml` |
 | Ein Artikel | `inhalt/artikel/`, eine Datei pro Artikel |
 | Buch-Werkstatt, Buchprojekt | `inhalt/seiten/` |
-| Impressum, Datenschutz | `inhalt/seiten/`, nur wenn Friedrich es sagt |
+| Impressum, Datenschutz | `inhalt/seiten/`, nur genau das ändern, was er sagt |
 
 Ändere nur den Text zwischen den Anführungszeichen. Lass Einrückung und die Wörter vor dem Doppelpunkt, wie sie sind. Ändert sich etwas auf der Seite Training, prüfe, ob `inhalt/english.yml` auch angepasst werden muss.
 
@@ -147,7 +162,7 @@ Nur löschen, wenn er es ausdrücklich sagt. Frag einmal nach, was genau gemeint
 - Heilung versprechen oder „schmerzfrei“ schreiben. Er ist **Dr. phil.**, kein Arzt.
 - Zitate, Zahlen, Termine oder Titel erfinden. Frag ihn.
 - Die Herzschlag-Hantel oben rechts ändern oder entfernen.
-- Dateien in `src/`, `scripts/` oder `.github/` ändern, außer Friedrich bittet darum.
+- Dateien in `src/`, `scripts/`, `.github/` oder `server/` ändern, außer Friedrich bittet darum.
 
 ## Wo was liegt
 
