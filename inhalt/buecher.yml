@@ -1,26 +1,37 @@
 # Bücher. Neueste zuerst. "umschlag" darf fehlen.
+# "link" führt zu einer Seite, auf der man das Buch ansehen oder kaufen kann. Er darf fehlen.
+# Wer die genaue Buchseite kennt, trägt sie hier statt der Amazon-Suche ein.
 - titel: "Ich traue dem Frieden nicht"
   angaben: "2020, Herausgeber. Tagebücher aus Potsdam 1945–1946 von Werner von Kieckebusch"
   umschlag: /foto/b2020.jpg
+  link: "https://www.amazon.de/s?k=Ich+traue+dem+Frieden+nicht+J%C3%B6rg+Bremer&i=stripbooks"
 - titel: "Ein Kelch für zwei"
   angaben: "2019, Herausgeber. Zur ökumenischen Debatte um die Kommunion"
   umschlag: /foto/b2019.jpg
+  link: "https://www.amazon.de/s?k=Ein+Kelch+f%C3%BCr+zwei+J%C3%B6rg+Bremer&i=stripbooks"
 - titel: "Unheiliger Krieg im Heiligen Land"
   angaben: "2010. Meine Jahre in Jerusalem"
   umschlag: /foto/b2010.jpg
+  link: "https://www.amazon.de/s?k=Unheiliger+Krieg+im+Heiligen+Land+J%C3%B6rg+Bremer&i=stripbooks"
 - titel: "Israel, wo Zeit und Ewigkeit sich treffen"
   angaben: "1998, mit Karl-Heinz Geppert"
   umschlag: /foto/b1998.jpg
+  link: "https://www.amazon.de/s?k=Israel%2C+wo+Zeit+und+Ewigkeit+sich+treffen+J%C3%B6rg+Bremer&i=stripbooks"
 - titel: "Israel. Land der Verheißungen und der gebrochenen Versprechen"
   angaben: "1997. Fotografien von Florian Adler"
   umschlag: /foto/b1997.jpg
+  link: "https://www.amazon.de/s?k=Israel.+Land+der+Verhei%C3%9Fungen+und+der+gebrochenen+Versprechen+J%C3%B6rg+Bremer&i=stripbooks"
 - titel: "Reichsstraße 1"
   angaben: "1994. Eine Reise in die Vergangenheit"
   umschlag: /foto/b1994.jpg
+  link: "https://www.amazon.de/s?k=Reichsstra%C3%9Fe+1+J%C3%B6rg+Bremer&i=stripbooks"
 - titel: "Polen"
   angaben: "1989. Alltag, Stolz und Hoffnung"
   umschlag: /foto/b1989.jpg
+  link: "https://www.amazon.de/s?k=Polen+J%C3%B6rg+Bremer&i=stripbooks"
 - titel: "Israel und Palästina"
   angaben: "2000"
+  link: "https://www.amazon.de/s?k=Israel+und+Pal%C3%A4stina+J%C3%B6rg+Bremer&i=stripbooks"
 - titel: "Die Sozialistische Arbeiterpartei Deutschlands (SAP)"
   angaben: "1978. Untergrund und Exil 1933–1945"
+  link: "https://www.amazon.de/s?k=Die+Sozialistische+Arbeiterpartei+Deutschlands+%28SAP%29+J%C3%B6rg+Bremer&i=stripbooks"

@@ -121,3 +121,4 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;max-width:760px;ma
   .unter a:last-child{margin-right:28px}
 }
 @media(max-width:350px){.wechsel a{min-width:0;padding-inline:14px}.kt{padding-inline:12px}}
+.buecher h3 a{text-decoration:none}.buecher h3 a:hover{text-decoration:underline}.buecher a:has(img){display:block}.buecher .mehr{display:inline-flex;align-items:center;min-height:44px;font:600 16px var(--sans);color:var(--knopf)}.buecher .mehr::after{content:"\2197";margin-left:6px}.buecher .mehr+h3{margin-top:18px}

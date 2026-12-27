@@ -146,7 +146,7 @@ Große Fotos verkleinert die Website selbst. Fotos von ihm, seinen Klienten oder
 
 ### „Ein neues Buch“
 
-In `inhalt/buecher.yml` einen Eintrag nach dem Muster der anderen ergänzen. Das Titelbild kommt nach `public/foto/`.
+In `inhalt/buecher.yml` einen Eintrag nach dem Muster der anderen ergänzen. Das Titelbild kommt nach `public/foto/`. Bei `link` steht die Adresse einer Seite, auf der man das Buch ansehen oder kaufen kann (Verlag, Amazon oder eine Buchhandlung). Nimm nur eine Adresse, die Jörg dir nennt oder die du geprüft hast. Kennst du keine, lass `link` weg.
 
 ### „Neues Foto oder Video auf der Seite Training“
 
