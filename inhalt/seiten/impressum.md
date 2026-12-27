@@ -10,7 +10,7 @@ Spenerstr. \[FEHLT: Hausnummer\]
 
 ## Kontakt
 
-E-Mail: \[FEHLT: neue Adresse, zum Beispiel kontakt@joergbremer.com\]  
+E-Mail: info@joergbremer.com  
 [Kontaktformular](/#kontakt)  
 [Instagram](https://www.instagram.com/ptjoergbremer)
 

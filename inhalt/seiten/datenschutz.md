@@ -10,7 +10,7 @@ Dr. phil. Jörg Bremer, Anschrift im [Impressum](/impressum/)
 
 ## Beim Aufruf der Website
 
-Der Server verarbeitet technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem. Das ist nötig, um die Seite sicher und fehlerfrei auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). Hosting: \[FEHLT: Anbieter, Anschrift, Speicherdauer der Protokolle\].
+Der Server verarbeitet technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem. Das ist nötig, um die Seite sicher und fehlerfrei auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). Die Website liegt bei Bluehost (Newfold Digital Inc., USA). Dabei werden Daten in den USA verarbeitet. \[FEHLT: Anschrift des Anbieters, Speicherdauer der Protokolle, Grundlage für die Übermittlung in die USA\]
 
 ## Wenn Sie mir schreiben
 
