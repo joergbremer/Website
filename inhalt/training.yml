@@ -1,0 +1,77 @@
+# Seite Training. Texte stehen zwischen den Anführungszeichen.
+start:
+  ueberschrift: "Der Korrespondent und die Hantel"
+  text: "Vier Jahrzehnte berichtete Jörg Bremer für die FAZ. Mit etwa 70 begann er noch einmal von vorn, als Personal Trainer in Berlin."
+  knopf: "Probetraining vereinbaren"
+  foto: /foto/trx.jpg
+ausmacht:
+  ueberschrift: "Was ihn als Trainer ausmacht"
+  punkte:
+    - { titel: "Er schaut genau hin", text: "Einzeltraining mit Gewichten, auf Sie abgestimmt.", foto: /foto/plank.jpg }
+    - { titel: "Er lässt Sie nicht allein", text: "Am besten zweimal die Woche, mindestens einmal.", foto: /foto/bench.jpg }
+    - { titel: "Er kennt das Alter", text: "Viele seiner Klienten sind jenseits der 60.", foto: /foto/box.jpg }
+geschichte:
+  ueberschrift: "Vom Schreibtisch an die Hantel."
+  foto: /foto/spiegel.jpg
+  absaetze:
+    - "Vier Jahrzehnte lang berichtete ich für die FAZ aus Polen, Hannover, Jerusalem und Rom. Mit etwa 70 begann ich noch einmal von vorn, als Personal Trainer in Berlin-Charlottenburg."
+    - "Ich stürzte mich ins Krafttraining: mehr Liegestütze, mehr Klimmzüge als je zuvor. Heute bin ich stärker und ausgeglichener und ein Großvater, der mit seinem Enkel auf dem Teppich krabbeln kann."
+    - "Aus Begeisterung wurde Beruf. Ich absolvierte Ausbildungen zum Fitness- und Personaltrainer mit B- und A-Lizenz und zur Ernährungsberatung. Heute trainiere ich bei den „Alltagsathleten“, viele meiner Klienten sind jenseits der 60."
+videos:
+  ueberschrift: "Er macht es selbst vor"
+  text: "Drei Übungen, gefilmt mit 74 Jahren."
+  filme:
+    - { name: "Pike Push-ups", datei: /video/pike-push-ups }
+    - { name: "Liegestütze auf Kettlebells", datei: /video/liegestuetze-kettlebells }
+    - { name: "Rudern mit der Langhantel", datei: /video/langhantelrudern }
+grosses_foto: /foto/bench.jpg
+hilfe:
+  bild: /foto/hanteln.jpg
+  ueberschrift: "Womit ich helfe"
+  foto: /foto/plank.jpg
+  punkte:
+    - { was: "Rücken und Hüfte", wie: "mehr Beweglichkeit" }
+    - { was: "Knie", wie: "angepasste Übungen" }
+    - { was: "Unterer Rücken und Bauch", wie: "Ausgleich zum Sitzen" }
+    - { was: "Schultern und Haltung", wie: "aufrecht statt gebückt" }
+    - { was: "Figur", wie: "Kraft aufbauen, Gewicht verlieren" }
+  hinweis: "Cardio ist wunderbar, Krafttraining ist essenziell. Am besten zweimal die Woche, mindestens einmal."
+# Bitte keine Preise in Euro eintragen, ausser Jörg Bremer sagt es ausdrücklich.
+angebot:
+  ueberschrift: "Das erste Training ist kostenlos."
+  text: "Wir treffen uns im Studio in der Goethestr. 59 oder, wenn Sie möchten, draußen in einem Calisthenics-Park."
+  punkte:
+    - { was: "Probetraining", preis: "kostenlos" }
+    - { was: "Einzelstunde", preis: "Preis nach Absprache" }
+    - { was: "Zehnerpaket", preis: "Preis nach Absprache" }
+    - { was: "Monatspaket ab vier Stunden", preis: "Preis nach Absprache" }
+stimmen:
+  ueberschrift: "Was meine Klienten sagen"
+  zitate:
+    - text: "Es macht Spaß, einen sympathischen, intellektuell passenden Trainer zu haben – und als Älterer einen, der selbst zeigt, dass es geht. Jörg geht individuell auf einen ein, samt aller Wehwehchen und Einschränkungen."
+      name: "Christian H."
+    - text: "Wer einen Coach sucht, der Krafttraining mit weltumfassender Lebenserfahrung und Leidenschaft verbindet, liegt bei Jörg Bremer goldrichtig. Nach jeder Session fühlte ich mich wie neugeboren."
+      name: "M. B."
+    - text: "Auch als jüngerer Klient merke ich, dass er individuell auf meine Bedürfnisse eingeht und mich wirklich voranbringt – uneingeschränkt empfehlenswert!"
+      name: "BH"
+  video: { text: "Jörg Bremer im Fernsehen bei Dr. Brinkmann, TV.Berlin (YouTube, 24 Minuten)", adresse: "https://youtu.be/hYV5LtKGSWI" }
+lesen:
+  ueberschrift: "Über Kraft und Älterwerden"
+  texte:
+    - titel: "Mit 70 noch einmal neu durchstarten"
+      text: "Warum ich vom Schreibtisch an die Gewichte wechselte. LinkedIn"
+      adresse: "https://www.linkedin.com/pulse/mit-70-noch-einmal-neu-durchstarten-dr-joerg-bremer-8vyaf"
+    - titel: "Krafttraining im Alter"
+      text: "Pflicht für Körper und Geist. LinkedIn"
+      adresse: "https://www.linkedin.com/pulse/krafttraining-im-alter-ein-muss-f%C3%BCr-k%C3%B6rper-und-geist-dr-joerg-bremer-3i5qe"
+    - titel: "Myokine braucht der Mensch"
+      text: "Was beim Krafttraining im Körper entsteht. LinkedIn"
+      adresse: "https://www.linkedin.com/pulse/myokine-braucht-der-mensch-dr-joerg-bremer-tju0f"
+    - titel: "Kreatin, das unterschätzte Molekül"
+      text: "Verfemt und verleumdet, dabei bestens erforscht. LinkedIn"
+      adresse: "https://www.linkedin.com/pulse/kreatin-das-untersch%C3%A4tzte-power-molek%C3%BCl-f%C3%BCr-k%C3%B6rper-und-bremer-gzife"
+wechsel:
+  ueberschrift: "Und davor? 40 Jahre Zeitung."
+  text: "Artikel und Bücher aus Jerusalem, Rom und Berlin."
+  knopf: "Zum Autor"
+  foto: /foto/zeitung.jpg

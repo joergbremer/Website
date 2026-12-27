@@ -1,0 +1,33 @@
+---
+import Basis from './Basis.astro';
+const { t, en = false } = Astro.props;
+const alt = en ? { trx: 'Jörg Bremer training with a strap', box: 'Jörg Bremer sitting on a wooden box, smiling', bench: 'Jörg Bremer coaching a client on the bench press', plank: "Jörg Bremer correcting a client's posture", zeitung: 'Jörg Bremer reading a newspaper', spiegel: 'Jörg Bremer smiling in the gym', hanteln: 'Dumbbells on a rack' }
+  : { trx: 'Jörg Bremer beim Training am Gurt', box: 'Jörg Bremer sitzt lachend auf einer Holzkiste im Studio', bench: 'Jörg Bremer begleitet einen Klienten beim Bankdrücken', plank: 'Jörg Bremer korrigiert die Haltung eines Klienten', zeitung: 'Jörg Bremer liest Zeitung', spiegel: 'Jörg Bremer lacht im Studio', hanteln: 'Hanteln im Regal' };
+const kurz = (f) => f.split('/').pop().split('.')[0], a = (f) => alt[kurz(f)] ?? 'Jörg Bremer';
+// Welcher Teil des Fotos sichtbar bleibt, damit kein Gesicht abgeschnitten wird.
+const lage = (f) => 'object-position:' + ({ trx: '45% 27%', plank: '45% 33%', bench: '64% 0%', box: '50% 8%', zeitung: '62% 40%' }[kurz(f)] ?? '50% 25%');
+---
+<Basis titel={en ? 'Personal training in Berlin | Dr. phil. Jörg Bremer' : 'Personal Training in Berlin | Dr. phil. Jörg Bremer'} beschreibung={t.start.text} en={en} formular>
+<main>
+  <section class="auf"><div><h1>{t.start.ueberschrift}</h1><p>{t.start.text}</p><a class="knopf" href="#kontakt">{t.start.knopf}</a></div><figure><img src={t.start.foto} alt={a(t.start.foto)} style={lage(t.start.foto)}></figure></section>
+  <section class="breit"><h2>{t.ausmacht.ueberschrift}</h2><div class="drei">{t.ausmacht.punkte.map((p) => <article><figure><img src={p.foto} alt={a(p.foto)} loading="lazy" style={lage(p.foto)}></figure><h3>{p.titel}</h3><p>{p.text}</p></article>)}</div></section>
+  <section class="breit zwei geschichte" id="geschichte"><figure><img src={t.geschichte.foto} alt={a(t.geschichte.foto)} loading="lazy" style="object-position:50% 20%"></figure><div><h2>{t.geschichte.ueberschrift}</h2><div class="initial">{t.geschichte.absaetze.map((p) => <p>{p}</p>)}</div></div></section>
+  {t.videos && <section class="filme" id="videos"><h2>{t.videos.ueberschrift}</h2><p>{t.videos.text}</p><div>{t.videos.filme.map((f) => <figure><video src={`${f.datei}.mp4`} poster={`${f.datei}.jpg`} muted loop playsinline preload="none" aria-label={f.name}></video><figcaption>{f.name}<button type="button" data-an={en ? 'Pause' : 'Anhalten'} data-aus={en ? 'Play' : 'Abspielen'}>{en ? 'Play' : 'Abspielen'}</button></figcaption></figure>)}</div></section>}
+  <section class="breit zwei" id="hilfe"><div><h2>{t.hilfe.ueberschrift}</h2><p>{t.hilfe.hinweis}</p>{t.hilfe.bild && <img src={t.hilfe.bild} alt={a(t.hilfe.bild)} loading="lazy" style="height:auto;margin-top:32px">}</div><ul class="zeilen">{t.hilfe.punkte.map((p) => <li><b>{p.was}</b><span>{p.wie}</span></li>)}</ul></section>
+  <div class="farbe"><section class="breit zwei" id="angebot"><div><h2>{t.angebot.ueberschrift}</h2><p>{t.angebot.text}</p><a class="knopf" href="#kontakt">{t.start.knopf}</a></div><ul class="zeilen">{t.angebot.punkte.map((p) => <li><b>{p.was}</b><span>{p.preis}</span></li>)}</ul></section></div>
+  <figure class="gross"><img src={t.grosses_foto} alt={a(t.grosses_foto)} loading="lazy" style="object-position:50% 0%"></figure>
+  {t.stimmen && <section id="stimmen" style="padding-block:var(--luft)"><h2 class="mitte" style="margin:0 20px 44px">{t.stimmen.ueberschrift}</h2><div class="stimmen">{t.stimmen.zitate.map((z) => <blockquote>„{z.text}“<cite>{z.name}</cite></blockquote>)}</div>{t.stimmen.video && <p class="mitte" style="margin:32px 20px 0"><a href={t.stimmen.video.adresse}>{t.stimmen.video.text}</a></p>}</section>}
+  {t.lesen && <section class="breit" style="padding-top:0"><h2>{t.lesen.ueberschrift}</h2><div class="vier">{t.lesen.texte.map((l) => <a href={l.adresse}><h3>{l.titel}</h3><p>{l.text}</p></a>)}</div></section>}
+  <section class="auf"><div><h2>{t.wechsel.ueberschrift}</h2><p>{t.wechsel.text}</p><a class="knopf" href="/autor/">{t.wechsel.knopf}</a></div><figure><img src={t.wechsel.foto} alt={a(t.wechsel.foto)} loading="lazy" style={lage(t.wechsel.foto)}></figure></section>
+</main>
+<script>
+// Videos laufen ohne Ton, sobald man sie sieht, und lassen sich anhalten.
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sicht = new IntersectionObserver((l) => l.forEach(({ target: v, isIntersecting: da }) => { if (!da) v.pause(); else if (!ruhig && !v.dataset.halt) v.play().catch(() => {}); }), { threshold: 0.35 });
+for (const v of document.querySelectorAll('.filme video')) {
+  const k = v.parentElement.querySelector('button'), text = () => { k.textContent = v.paused ? k.dataset.aus : k.dataset.an; };
+  const um = () => { if (v.paused) { delete v.dataset.halt; v.play().catch(() => {}); } else { v.dataset.halt = '1'; v.pause(); } };
+  v.addEventListener('play', text); v.addEventListener('pause', text); v.addEventListener('click', um); k.addEventListener('click', um); sicht.observe(v);
+}
+</script>
+</Basis>

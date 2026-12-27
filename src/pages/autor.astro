@@ -1,0 +1,21 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { texte, alleArtikel, datum } from '../inhalt.mjs';
+import { getEntry, render } from 'astro:content';
+const t = texte('autor'), buecher = texte('buecher'), artikel = await alleArtikel();
+const { Content: Projekt } = await render(await getEntry('seiten', 'buchprojekt'));
+const mit = buecher.filter((b) => b.umschlag), ohne = buecher.filter((b) => !b.umschlag);
+const [erster, ...rest] = artikel;
+---
+<Basis titel="Artikel und Bücher | Dr. phil. Jörg Bremer" beschreibung={t.start.text} bereich="autor" formular>
+<main>
+  <section class="auf"><div><h1>{t.start.ueberschrift}</h1><p>{t.start.text}</p><a class="knopf" href="/artikel/">{t.start.knopf}</a></div><figure><img src={t.start.foto} alt="Jörg Bremer mit Brille und Schal beim Zeitunglesen" style="object-position:62% 50%"></figure></section>
+  <section class="breit" id="artikel"><h2>Neue Artikel</h2><div class="art"><a class="erst" href={`/${erster.id}/`}><figure><img src={erster.data.bild ?? '/foto/cafe.jpg'} alt={erster.data.bild ? (erster.data.bildtext ?? '') : 'Jörg Bremer lacht in einem Café'} loading="lazy" style="object-position:45% 25%"></figure><h3>{erster.data.titel}</h3><p class="leise">{erster.data.thema}, {datum(erster.data.datum)}</p></a>
+    <div>{rest.slice(0, 5).map((a) => <a href={`/${a.id}/`}><h3>{a.data.titel}</h3><p class="leise">{a.data.thema}, {datum(a.data.datum)}</p></a>)}</div></div><p class="mitte" style="margin-top:44px"><a class="knopf" href="/artikel/">Alle {artikel.length} Artikel ansehen</a></p></section>
+  <section class="lese" id="ueber"><h2>Über mich</h2><div class="initial">{t.ueber_mich.absaetze.map((p) => <p>{p}</p>)}</div><blockquote class="zitat" style="margin-block:40px">„{t.ueber_mich.zitat}“</blockquote><figure><img src={t.ueber_mich.foto} alt={t.ueber_mich.bildtext} loading="lazy" style="height:auto"><figcaption>{t.ueber_mich.bildtext}</figcaption></figure><p style="margin-top:20px"><a href={t.ueber_mich.wikipedia}>Mehr bei Wikipedia</a></p></section>
+  <div class="farbe"><section class="breit" id="buecher"><h2>Bücher</h2><div class="buecher">{mit.map((b) => <article><img src={b.umschlag} alt={`Umschlag: ${b.titel}`} loading="lazy"><h3>{b.titel}</h3><p>{b.angaben}</p></article>)}<article>{ohne.map((b) => <><h3>{b.titel}</h3><p>{b.angaben}</p></>)}</article></div></section></div>
+  <section class="auf"><div><h2>{t.kuchenoasen.ueberschrift}</h2><p>{t.kuchenoasen.text}</p><p><a href={t.kuchenoasen.artikel.adresse}>{t.kuchenoasen.artikel.text}</a></p></div><figure><img src={t.kuchenoasen.foto} alt="Jörg Bremer lacht in einem Café" loading="lazy" style="object-position:45% 25%"></figure></section>
+  <section class="lese" style="padding-top:var(--luft)"><h2>{t.buchprojekt.ueberschrift}</h2><p>{t.buchprojekt.text}</p><details><summary>Ganzen Text lesen</summary><Projekt /></details><p><a href="/buch-werkstatt/">Zur Buch-Werkstatt: Jerusalem und die Toleranz</a></p></section>
+  <section class="auf"><div><h2>{t.wechsel.ueberschrift}</h2><p>{t.wechsel.text}</p><a class="knopf" href="/">{t.wechsel.knopf}</a></div><figure><img src={t.wechsel.foto} alt="Jörg Bremer als Trainer im Studio" loading="lazy" style="object-position:62% 0%"></figure></section>
+</main>
+</Basis>

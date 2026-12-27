@@ -1,0 +1,27 @@
+# Seite Autor
+start:
+  ueberschrift: "Zwischen Jerusalem, Rom und Berlin"
+  text: "Vier Jahrzehnte lang berichtete ich für die Frankfurter Allgemeine Zeitung aus Polen, Hannover, Jerusalem und Rom. Hier finden Sie meine Artikel und Bücher."
+  knopf: "Artikel lesen"
+  foto: /foto/zeitung.jpg
+ueber_mich:
+  zitat: "Ich möchte mit meinen Lesern anhand dieser prägenden Städte den Blick voraus wagen, wobei der Blick in die Geschichte zurück helfen kann."
+  foto: /foto/dinner.jpg
+  bildtext: "Mit meinem Kollegen Ronny Priebe"
+  absaetze:
+    - "Als Korrespondent der Frankfurter Allgemeinen Zeitung lebte ich mit der Familie 18 Jahre in Jerusalem, ab 2009 in Rom und seit 2018 auch in Berlin."
+    - "Drei Städte, die mich geprägt haben und die in fast allem vorkommen, was ich schreibe: über Konflikte und das Verlangen nach Gespräch, über Kirche und Politik und über den Alltag ihrer Bürger."
+  wikipedia: "https://de.wikipedia.org/wiki/J%C3%B6rg_Bremer"
+kuchenoasen:
+  ueberschrift: "Kuchenoasen"
+  text: "Berliner Café-KulTour. Mit Henning Kreitel und Arthur-Iren Martini, Mitteldeutscher Verlag, 2021."
+  foto: /foto/cafe.jpg
+  artikel: { text: "Dazu der Artikel: Über Berlins 20 beste Konditoreien", adresse: /uber-berlins-20-beste-konditoreien/ }
+buchprojekt:
+  ueberschrift: "In Arbeit: Wie ich mit Siebzig nochmal neu anfing"
+  text: "Über diese Verwandlung schreibe ich an einem Buch. Es soll leicht zu lesen sein und eine Einladung an meine Altersgenossen, es mir gleichzutun."
+wechsel:
+  ueberschrift: "Und heute? Personal Trainer."
+  text: "Krafttraining in Berlin-Charlottenburg, das erste Mal kostenlos."
+  knopf: "Zum Training"
+  foto: /foto/bench.jpg

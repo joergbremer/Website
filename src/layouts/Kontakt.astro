@@ -1,0 +1,31 @@
+---
+import { texte } from '../inhalt.mjs';
+const { en = false, formular = false, thema = '' } = Astro.props;
+const k = texte('kontakt');
+const t = en ? { h: 'Write to me', p: 'Instagram is the quickest way. Or send me a message here.', i: 'Write on Instagram', n: 'Your name', e: 'Your email', m: 'Your message', s: 'Send message', g: 'Please do not send medical records. We will talk about anything important in person.', d: 'I use your details only to reply to you.', dl: 'Privacy (in German)', o: 'Send a message' }
+  : { h: k.ueberschrift, p: k.text, i: 'Auf Instagram schreiben', n: 'Ihr Name', e: 'Ihre E-Mail', m: 'Ihre Nachricht', s: 'Nachricht senden', g: 'Bitte schicken Sie keine Befunde. Was wichtig ist, besprechen wir persönlich.', d: 'Ich nutze Ihre Angaben nur, um Ihnen zu antworten.', dl: 'Datenschutz', o: 'Nachricht schreiben' };
+---
+<section class="kontakt" id="kontakt"><h2>{t.h}</h2>
+  {formular && <p>{t.p}</p>}
+  <div class="wege"><a class="knopf" href={k.instagram.adresse}>{t.i}</a>{!formular && <a class="knopf hell" href="/#kontakt">{t.o}</a>}</div>
+  {formular && <form method="post" action="/api/kontakt" data-ok={en ? 'Thank you. Your message is on its way.' : 'Danke. Ihre Nachricht ist unterwegs.'} data-nein={en ? 'That did not work. Please write to me on Instagram.' : 'Das hat nicht geklappt. Bitte schreiben Sie mir auf Instagram.'} data-warte={en ? 'Sending…' : 'Wird gesendet…'}>
+    <label>{t.n}<input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>{t.e}<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label class="voll">{t.m}<textarea name="nachricht" rows="5" required maxlength="5000"></textarea></label>
+    <div class="falle" aria-hidden="true"><label>Firma<input name="firma" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="dauer" value="99">
+    <p class="voll leise">{t.g} {t.d} <a href="/datenschutz/">{t.dl}</a></p>
+    <button class="knopf voll" type="submit">{t.s}</button><p class="voll meldung" role="status" aria-live="polite"></p>
+  </form>}
+  <p class="ort">{k.studio.join(', ')}</p><div class="auch"><a href={k.instagram.adresse}>Instagram</a>{k.links.map((l) => <a href={l.adresse}>{l.name}</a>)}</div>
+</section>
+{formular && <script>
+const f = document.querySelector('.kontakt form'), start = Date.now(), m = f.querySelector('.meldung'), b = f.querySelector('button');
+f.addEventListener('submit', async (e) => {
+  e.preventDefault(); if (b.disabled) return;
+  if (f.dataset.vorschau) { m.textContent = f.dataset.vorschau; return; }
+  f.elements.dauer.value = Math.round((Date.now() - start) / 1000); b.disabled = true; m.textContent = f.dataset.warte;
+  try { const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { accept: 'application/json' } }), a = await r.json(); m.textContent = a.ok ? f.dataset.ok : (document.documentElement.lang === 'de' && a.text) || f.dataset.nein; if (a.ok) f.reset(); }
+  catch { m.textContent = f.dataset.nein; }
+  b.disabled = false;
+});
+</script>}

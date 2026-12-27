@@ -1,0 +1,7 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { getEntry, render } from 'astro:content';
+const s = await getEntry('seiten', 'buch-werkstatt');
+const { Content } = await render(s);
+---
+<Basis titel={`${s.data.titel} | Dr. phil. Jörg Bremer`} bereich="autor"><main><section class="artikel"><h1 style="margin-bottom:40px">{s.data.titel}</h1><Content /></section></main></Basis>

@@ -1,0 +1,20 @@
+{
+  "name": "joergbremer-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/aufraeumen.mjs && astro build && node scripts/fotos.mjs",
+    "eingang": "node scripts/eingang.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "js-yaml": "^5.6.1",
+    "mammoth": "^1.13.1",
+    "sharp": "^0.35.6",
+    "turndown": "^7.2.5"
+  }
+}

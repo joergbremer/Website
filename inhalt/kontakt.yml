@@ -1,0 +1,8 @@
+# Kontakt. Steht unten auf jeder Seite.
+# WICHTIG: Hier nie eine private E-Mail-Adresse oder Telefonnummer eintragen.
+ueberschrift: Schreiben Sie mir
+text: Am schnellsten geht es über Instagram. Oder Sie schicken mir hier eine Nachricht.
+instagram: { name: "@ptjoergbremer", adresse: "https://www.instagram.com/ptjoergbremer" }
+studio: [Studio Alltagsathleten, Goethestr. 59, Berlin-Charlottenburg]
+links:
+  - { name: LinkedIn, adresse: "https://www.linkedin.com/in/dr-joerg-bremer-2172853a" }

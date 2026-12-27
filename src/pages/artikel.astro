@@ -1,0 +1,21 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { alleArtikel, datum } from '../inhalt.mjs';
+import { THEMEN } from '../themen.mjs';
+const artikel = await alleArtikel();
+---
+<Basis titel="Alle Artikel | Dr. phil. Jörg Bremer" beschreibung={`${artikel.length} Artikel aus Jerusalem, Rom und Berlin.`} bereich="autor">
+<main><section class="breit"><div class="kopfzeile"><h1>{artikel.length} Artikel</h1><label><span class="leise">Artikel suchen</span><br><input id="suche" type="search" placeholder="Zum Beispiel Vatikan" autocomplete="off"></label></div>
+  <div class="themen" id="themen">{['Alle', ...THEMEN].map((t, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+  <ul class="liste" id="liste">{artikel.map((a) => <li data-t={a.data.thema} data-s={`${a.data.titel} ${a.data.thema} ${a.body}`.toLowerCase().replace(/\s+/g, ' ').slice(0, 1500)}><a href={`/${a.id}/`}>{a.data.titel}</a><span class="leise">{a.data.thema}</span><span class="leise">{datum(a.data.datum)}</span></li>)}</ul>
+  <p id="leer" hidden>Dazu gibt es keinen Artikel. Versuchen Sie ein anderes Wort.</p></section></main>
+<script>
+const $ = (i) => document.getElementById(i), zeilen = [...document.querySelectorAll('#liste li')], knoepfe = [...$('themen').children];
+let thema = 'Alle';
+const zeigen = () => { const q = $('suche').value.trim().toLowerCase(); let n = 0;
+  for (const z of zeilen) { z.hidden = !((thema === 'Alle' || z.dataset.t === thema) && (!q || z.dataset.s.includes(q))); n += !z.hidden; }
+  $('leer').hidden = n > 0; for (const k of knoepfe) k.setAttribute('aria-pressed', String(k.textContent === thema)); };
+for (const k of knoepfe) k.onclick = () => { thema = k.textContent; zeigen(); };
+$('suche').oninput = zeigen;
+</script>
+</Basis>

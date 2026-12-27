@@ -1,0 +1,42 @@
+name: Word-Datei wird Artikel
+on:
+  push:
+    paths: ['eingang/**']
+permissions: { contents: write, pull-requests: write, issues: write }
+concurrency: { group: eingang, cancel-in-progress: false }
+jobs:
+  umwandeln:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Programm für alte Word-Dateien
+        run: |
+          shopt -s nullglob nocaseglob
+          alt=(eingang/*.doc eingang/*.odt eingang/*.rtf)
+          if [ ${#alt[@]} -gt 0 ]; then sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-writer; fi
+      - id: e
+        run: npm run -s eingang
+      - if: steps.e.outputs.anzahl != '0'
+        run: npm run build
+      - if: steps.e.outputs.anzahl != '0'
+        name: Vorschlag anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITEL: ${{ steps.e.outputs.titel }}
+          NAME: ${{ steps.e.outputs.name }}
+        run: |
+          git config user.name 'Website'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          zweig="$GITHUB_REF_NAME"
+          if [ "$zweig" = "${{ github.event.repository.default_branch }}" ]; then zweig="artikel/$NAME"; git checkout -b "$zweig"; fi
+          git add -A eingang inhalt public && git commit -m "Neuer Artikel: $TITEL"
+          git push origin "HEAD:$zweig"
+          gh pr view "$zweig" --json state -q .state 2>/dev/null | grep -q OPEN && gh pr comment "$zweig" --body-file bericht.md && exit 0
+          gh pr create --head "$zweig" --title "Neuer Artikel: $TITEL" --body-file bericht.md \
+            || gh issue create --title "Neuer Artikel wartet: $TITEL" --body "$(cat bericht.md)
+
+          Zum Veröffentlichen: ${{ github.server_url }}/${{ github.repository }}/compare/$zweig?expand=1"

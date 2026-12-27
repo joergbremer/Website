@@ -1,0 +1,52 @@
+# Seite Training auf Englisch. Texte stehen zwischen den Anführungszeichen.
+start:
+  ueberschrift: "The correspondent and the barbell"
+  text: "For four decades Jörg Bremer reported for the FAZ. At around 70 he began again from scratch, as a personal trainer in Berlin."
+  knopf: "Book a free trial session"
+  foto: /foto/trx.jpg
+ausmacht:
+  ueberschrift: "What makes him different"
+  punkte:
+    - { titel: "He looks closely", text: "One-to-one strength training, tailored to you.", foto: /foto/plank.jpg }
+    - { titel: "He stays by your side", text: "Ideally twice a week, at least once.", foto: /foto/bench.jpg }
+    - { titel: "He knows about age", text: "Many of his clients are well past 60.", foto: /foto/box.jpg }
+geschichte:
+  ueberschrift: "From the desk to the barbell."
+  foto: /foto/spiegel.jpg
+  absaetze:
+    - "For four decades I reported for the FAZ from Poland, Hannover, Jerusalem and Rome. At around 70 I began again from scratch, as a personal trainer in Berlin-Charlottenburg."
+    - "I threw myself into strength training: more push-ups, more pull-ups than ever before. Today I am stronger and calmer, and a grandfather who can crawl across the carpet with his grandson."
+    - "A passion became a profession. I qualified as a fitness and personal trainer (B and A licence) and in nutrition. Today I coach people at the “Alltagsathleten” studio, many of them well past 60."
+videos:
+  ueberschrift: "He does it himself"
+  text: "Three exercises, filmed at the age of 74."
+  filme:
+    - { name: "Pike push-ups", datei: /video/pike-push-ups }
+    - { name: "Push-ups on kettlebells", datei: /video/liegestuetze-kettlebells }
+    - { name: "Barbell rows", datei: /video/langhantelrudern }
+grosses_foto: /foto/bench.jpg
+hilfe:
+  bild: /foto/hanteln.jpg
+  ueberschrift: "What I help with"
+  foto: /foto/plank.jpg
+  punkte:
+    - { was: "Back and hips", wie: "more mobility" }
+    - { was: "Knees", wie: "tailored exercises" }
+    - { was: "Lower back and core", wie: "a balance to sitting" }
+    - { was: "Shoulders and posture", wie: "upright, not hunched" }
+    - { was: "Shape", wie: "build strength, lose weight" }
+  hinweis: "Cardio is wonderful, strength training is essential. Ideally twice a week, at least once."
+# Bitte keine Preise in Euro eintragen, ausser Jörg Bremer sagt es ausdrücklich.
+angebot:
+  ueberschrift: "The first session is free."
+  text: "We meet at the studio at Goethestr. 59 or, if you prefer, outdoors at a calisthenics park."
+  punkte:
+    - { was: "Trial session", preis: "free" }
+    - { was: "Single session", preis: "price on request" }
+    - { was: "Ten sessions", preis: "price on request" }
+    - { was: "Monthly, from four sessions", preis: "price on request" }
+wechsel:
+  ueberschrift: "And before that? 40 years of newspapers."
+  text: "Articles and books, in German."
+  knopf: "To the author"
+  foto: /foto/zeitung.jpg

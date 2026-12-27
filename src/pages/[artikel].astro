@@ -1,0 +1,18 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { alleArtikel, datum } from '../inhalt.mjs';
+import { render } from 'astro:content';
+export async function getStaticPaths() {
+  const alle = await alleArtikel();
+  return alle.map((a, i) => ({ params: { artikel: a.id }, props: { a, neuer: alle[i - 1], aelter: alle[i + 1] } }));
+}
+const { a, neuer, aelter } = Astro.props;
+const { Content } = await render(a);
+const kurz = a.body.replace(/[*_#>\[\]]|\(http[^)]*\)/g, '').replace(/\s+/g, ' ').trim().slice(0, 155);
+---
+<Basis titel={`${a.data.titel} | Jörg Bremer`} beschreibung={kurz} bereich="autor">
+<main><article class="artikel"><h1>{a.data.titel}</h1><p class="leise">{datum(a.data.datum)}, {a.data.thema}</p>
+  {a.data.bild && <figure><img src={a.data.bild} alt={a.data.bildtext ?? ''}>{a.data.bildtext && <figcaption>{a.data.bildtext}</figcaption>}</figure>}
+  <Content />
+  <div class="weiter leise">{aelter && <a href={`/${aelter.id}/`}>Älter: {aelter.data.titel}</a>}{neuer && <a href={`/${neuer.id}/`}>Neuer: {neuer.data.titel}</a>}</div></article></main>
+</Basis>
