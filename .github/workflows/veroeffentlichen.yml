@@ -1,0 +1,34 @@
+name: Website veröffentlichen
+# Baut die Website und lädt sie zu Bluehost hoch, sobald etwas auf main ankommt.
+# Die Zugangsdaten stehen nicht hier, sondern als Geheimnisse bei GitHub:
+# FTP_SERVER, FTP_BENUTZER, FTP_PASSWORT, FTP_ORDNER
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: veroeffentlichen, cancel-in-progress: false }
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    env: { FTP_SERVER: "${{ secrets.FTP_SERVER }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - name: Zu Bluehost hochladen
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_BENUTZER }}
+          password: ${{ secrets.FTP_PASSWORT }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_ORDNER }}
+          exclude: |
+            **/geheim.php
+      - name: Hinweis
+        if: env.FTP_SERVER == ''
+        run: echo "Noch keine Zugangsdaten hinterlegt. Es wurde nichts hochgeladen."

@@ -1,0 +1,30 @@
+# Einstellungen für das Hosting bei Bluehost
+Options -Indexes
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Immer https
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# Kontaktformular
+RewriteRule ^api/kontakt/?$ api/kontakt.php [L]
+</IfModule>
+
+# Die Datei mit der privaten Adresse darf niemand abrufen
+<Files "geheim.php">
+Require all denied
+</Files>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+<FilesMatch "\.(woff2|jpg|jpeg|png|webp|svg|mp4|css|js|pdf)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>
