@@ -106,3 +106,18 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;max-width:760px;ma
   .vier{grid-template-columns:1fr 1fr}.buecher{grid-template-columns:repeat(3,1fr)}form{grid-template-columns:1fr 1fr}
   .art .erst figure{height:60vw}
 }
+/* Handy: Umschalter als ein Schalter mit zwei Hälften, Seitenmenü als eine Zeile zum Wischen */
+@media(max-width:599px){
+  html{scroll-padding-top:132px}
+  .kopf>div{grid-template-columns:minmax(0,1fr) auto;padding-block:6px 10px;row-gap:6px}
+  .name{grid-column:1}.logo{grid-column:2;grid-row:1}
+  .wechsel{grid-column:1;grid-row:2;justify-self:start;background:rgb(255 255 255/.12);border-radius:999px;padding:3px}
+  .wechsel a{min-height:38px;min-width:104px;padding-inline:18px;border:0;border-radius:999px;font-size:16px}
+  .wechsel a[aria-current]{background:#fff;color:var(--schrift)}
+  .kt{grid-column:2;grid-row:2;min-height:38px;padding-inline:16px;border:1px solid rgb(255 255 255/.45);border-radius:999px;font-size:16px}
+  .unter{flex-wrap:nowrap;justify-content:flex-start;gap:8px;overflow-x:auto;padding:10px var(--g);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);background:var(--hintergrund);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+  .unter::-webkit-scrollbar{display:none}
+  .unter a{flex:none;min-height:40px;padding-inline:16px;border:1px solid var(--linie);border-radius:999px;font-size:16px;white-space:nowrap;scroll-snap-align:start;background:#fff}
+  .unter a:last-child{margin-right:28px}
+}
+@media(max-width:350px){.wechsel a{min-width:0;padding-inline:14px}.kt{padding-inline:12px}}
