@@ -1,34 +1,29 @@
 name: Website veröffentlichen
-# Baut die Website und lädt sie zu Bluehost hoch, sobald etwas auf main ankommt.
-# Die Zugangsdaten stehen nicht hier, sondern als Geheimnisse bei GitHub:
-# FTP_SERVER, FTP_BENUTZER, FTP_PASSWORT, FTP_ORDNER
+# Baut die Website, sobald etwas auf main ankommt, und legt das Ergebnis im Zweig "live" ab.
+# Der Server bei Bluehost holt sich diesen Zweig alle paar Minuten selbst ab.
+# So liegt nirgends ein Passwort.
 on:
   push: { branches: [main] }
   workflow_dispatch:
-permissions: { contents: read }
+permissions: { contents: write }
 concurrency: { group: veroeffentlichen, cancel-in-progress: false }
 jobs:
-  hochladen:
+  bauen:
     runs-on: ubuntu-latest
-    env: { FTP_SERVER: "${{ secrets.FTP_SERVER }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
-      - name: Zu Bluehost hochladen
-        if: env.FTP_SERVER != ''
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_BENUTZER }}
-          password: ${{ secrets.FTP_PASSWORT }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ${{ secrets.FTP_ORDNER }}
-          exclude: |
-            **/geheim.php
-      - name: Hinweis
-        if: env.FTP_SERVER == ''
-        run: echo "Noch keine Zugangsdaten hinterlegt. Es wurde nichts hochgeladen."
+      - name: Fertige Seite im Zweig "live" ablegen
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd dist
+          touch .nojekyll
+          git init -q -b live
+          git config user.name "Website"
+          git config user.email "website@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Stand von ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
