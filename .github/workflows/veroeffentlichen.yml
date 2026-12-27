@@ -21,6 +21,7 @@ jobs:
         run: |
           cd dist
           touch .nojekyll
+          echo "$GITHUB_SHA" > stand.txt
           git init -q -b live
           git config user.name "Website"
           git config user.email "website@users.noreply.github.com"

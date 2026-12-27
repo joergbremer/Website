@@ -130,7 +130,7 @@ src/               Aussehen und Aufbau (nicht ändern)
 
 ## Hosting
 
-Die Website liegt bei Bluehost. Kommt etwas auf `main` an, baut GitHub die Seite und legt das Ergebnis im Zweig `live` ab (`.github/workflows/veroeffentlichen.yml`). Der Server bei Bluehost holt sich diesen Zweig alle fünf Minuten selbst ab (ein Cron-Job in cPanel). Es gibt kein FTP-Passwort. Den Zweig `live` nie von Hand ändern.
+Die Website liegt bei Bluehost. Kommt etwas auf `main` an, baut GitHub die Seite und legt das Ergebnis im Zweig `live` ab (`.github/workflows/veroeffentlichen.yml`). Der Server bei Bluehost holt sich diesen Zweig alle fünf Minuten selbst ab: ein Cron-Job in cPanel startet `abholen.php` (eine Kopie liegt zur Ansicht in `server/`). Es gibt kein FTP-Passwort. Den Zweig `live` nie von Hand ändern.
 
 **Kontaktformular.** `public/api/kontakt.php` schickt die Nachricht als E-Mail weiter. Die Empfänger-Adresse steht nicht im Projekt. Auf dem Server liegt dafür die Datei `api/geheim.php`:
 
