@@ -137,7 +137,7 @@ Dafür müssen bei GitHub unter Settings → Secrets and variables → Actions v
 **Kontaktformular.** `public/api/kontakt.php` schickt die Nachricht als E-Mail weiter. Die Empfänger-Adresse steht nicht im Projekt. Auf dem Server muss einmal von Hand die Datei `api/geheim.php` angelegt werden:
 
 ```php
-<?php return ['empfaenger' => 'PRIVATE ADRESSE', 'absender' => 'website@joergbremer.com'];
+<?php return ['empfaenger' => 'PRIVATE ADRESSE', 'absender' => 'info@joergbremer.com'];
 ```
 
 Diese Datei wird nie hochgeladen und nie überschrieben. Niemand kann sie von außen abrufen.
