@@ -2,12 +2,14 @@
 import { texte } from '../inhalt.mjs';
 const { en = false, formular = false, thema = '' } = Astro.props;
 const k = texte('kontakt');
-const t = en ? { h: 'Write to me', p: 'Instagram is the quickest way. Or send me a message here.', i: 'Write on Instagram', n: 'Your name', e: 'Your email', m: 'Your message', s: 'Send message', g: 'Please do not send medical records. We will talk about anything important in person.', d: 'I use your details only to reply to you.', dl: 'Privacy (in German)', o: 'Send a message' }
-  : { h: k.ueberschrift, p: k.text, i: 'Auf Instagram schreiben', n: 'Ihr Name', e: 'Ihre E-Mail', m: 'Ihre Nachricht', s: 'Nachricht senden', g: 'Bitte schicken Sie keine Befunde. Was wichtig ist, besprechen wir persönlich.', d: 'Ich nutze Ihre Angaben nur, um Ihnen zu antworten.', dl: 'Datenschutz', o: 'Nachricht schreiben' };
+// Öffnet bei Instagram sofort das Fenster für eine Nachricht.
+const schreiben = 'https://ig.me/m/' + k.instagram.name.replace('@', '');
+const t = en ? { h: 'Write to me', p: 'Instagram is the quickest way. Or send me a message here.', i: 'Message me on Instagram', v: 'View me on Instagram', n: 'Your name', e: 'Your email', m: 'Your message', s: 'Send message', g: 'Please do not send medical records. We will talk about anything important in person.', d: 'I use your details only to reply to you.', dl: 'Privacy (in German)', o: 'Send a message' }
+  : { h: k.ueberschrift, p: k.text, i: 'Auf Instagram schreiben', v: 'Auf Instagram ansehen', n: 'Ihr Name', e: 'Ihre E-Mail', m: 'Ihre Nachricht', s: 'Nachricht senden', g: 'Bitte schicken Sie keine Befunde. Was wichtig ist, besprechen wir persönlich.', d: 'Ich nutze Ihre Angaben nur, um Ihnen zu antworten.', dl: 'Datenschutz', o: 'Nachricht schreiben' };
 ---
 <section class="kontakt" id="kontakt"><h2>{t.h}</h2>
   {formular && <p>{t.p}</p>}
-  <div class="wege"><a class="knopf" href={k.instagram.adresse}>{t.i}</a>{!formular && <a class="knopf hell" href="/#kontakt">{t.o}</a>}</div>
+  <div class="wege"><a class="knopf" href={schreiben}>{t.i}</a><a class="knopf hell" href={k.instagram.adresse}>{t.v}</a>{!formular && <a class="knopf hell" href="/#kontakt">{t.o}</a>}</div>
   {formular && <form method="post" action="/api/kontakt" data-ok={en ? 'Thank you. Your message is on its way.' : 'Danke. Ihre Nachricht ist unterwegs.'} data-nein={en ? 'That did not work. Please write to me on Instagram.' : 'Das hat nicht geklappt. Bitte schreiben Sie mir auf Instagram.'} data-warte={en ? 'Sending…' : 'Wird gesendet…'}>
     <label>{t.n}<input name="name" autocomplete="name" required maxlength="100"></label>
     <label>{t.e}<input name="email" type="email" autocomplete="email" required maxlength="200"></label>

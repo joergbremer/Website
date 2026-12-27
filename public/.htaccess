@@ -8,6 +8,9 @@ RewriteEngine On
 # Immer https
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# Auf dem Server liegt die Website im Ordner /site. Diese Adresse soll niemand sehen.
+RewriteCond %{THE_REQUEST} \s/site/ [NC]
+RewriteRule ^(.*)$ /$1 [R=301,L]
 # Kontaktformular
 RewriteRule ^api/kontakt/?$ api/kontakt.php [L]
 </IfModule>
