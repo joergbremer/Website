@@ -33,7 +33,7 @@ if (!$neu || !is_file("$neu/index.html") || trim((string)@file_get_contents("$ne
 
 $neueDateien = liste($neu);
 foreach ($neueDateien as $r => $art) {
-  if (geschuetzt($r, ['api/geheim.php'])) continue;
+  if ($r === 'api/geheim.php') continue;   // die geheime Datei nie überschreiben
   if ($art === 'd') { if (!is_dir("$ziel/$r")) { weg("$ziel/$r"); mkdir("$ziel/$r", 0755, true); } }
   else { if (is_dir("$ziel/$r")) weg("$ziel/$r"); copy("$neu/$r", "$ziel/$r.neu~"); rename("$ziel/$r.neu~", "$ziel/$r"); }
 }
