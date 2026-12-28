@@ -17,13 +17,19 @@ geschichte:
     - "Vier Jahrzehnte lang berichtete ich für die FAZ aus Polen, Hannover, Jerusalem und Rom. Mit etwa 70 begann ich noch einmal von vorn, als Personal Trainer in Berlin-Charlottenburg."
     - "Ich stürzte mich ins Krafttraining: mehr Liegestütze, mehr Klimmzüge als je zuvor. Heute bin ich stärker und ausgeglichener und ein Großvater, der mit seinem Enkel auf dem Teppich krabbeln kann."
     - "Aus Begeisterung wurde Beruf. Ich absolvierte Ausbildungen zum Fitness- und Personaltrainer mit B- und A-Lizenz und zur Ernährungsberatung. Heute trainiere ich bei den „Alltagsathleten“, viele meiner Klienten sind jenseits der 60."
+paar:
+  ueberschrift: "Mit Ronny Priebe"
+  fotos:
+    - { foto: /foto/dinner.jpg, bildtext: "Im Smoking" }
+    - { foto: /foto/ronny-gym.jpg, bildtext: "Im Studio" }
 videos:
   ueberschrift: "Er macht es selbst vor"
-  text: "Drei Übungen, gefilmt mit 74 Jahren."
+  text: "Vier Übungen, gefilmt mit 74 Jahren."
   filme:
     - { name: "Pike Push-ups", datei: /video/pike-push-ups }
     - { name: "Liegestütze auf Kettlebells", datei: /video/liegestuetze-kettlebells }
     - { name: "Rudern mit der Langhantel", datei: /video/langhantelrudern }
+    - { name: "Klimmzüge an den Ringen", datei: /video/klimmzuege-ringe }
 grosses_foto: /foto/bench.jpg
 hilfe:
   bild: /foto/hanteln.jpg
