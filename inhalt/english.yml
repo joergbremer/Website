@@ -17,13 +17,19 @@ geschichte:
     - "For four decades I reported for the FAZ from Poland, Hannover, Jerusalem and Rome. At around 70 I began again from scratch, as a personal trainer in Berlin-Charlottenburg."
     - "I threw myself into strength training: more push-ups, more pull-ups than ever before. Today I am stronger and calmer, and a grandfather who can crawl across the carpet with his grandson."
     - "A passion became a profession. I qualified as a fitness and personal trainer (B and A licence) and in nutrition. Today I coach people at the “Alltagsathleten” studio, many of them well past 60."
+paar:
+  ueberschrift: "With Ronny Priebe"
+  fotos:
+    - { foto: /foto/dinner.jpg, bildtext: "In black tie" }
+    - { foto: /foto/ronny-gym.jpg, bildtext: "In the gym" }
 videos:
   ueberschrift: "He does it himself"
-  text: "Three exercises, filmed at the age of 74."
+  text: "Four exercises, filmed at the age of 74."
   filme:
     - { name: "Pike push-ups", datei: /video/pike-push-ups }
     - { name: "Push-ups on kettlebells", datei: /video/liegestuetze-kettlebells }
     - { name: "Barbell rows", datei: /video/langhantelrudern }
+    - { name: "Ring pull-ups", datei: /video/klimmzuege-ringe }
 grosses_foto: /foto/bench.jpg
 hilfe:
   bild: /foto/hanteln.jpg
