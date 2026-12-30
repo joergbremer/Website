@@ -45,7 +45,7 @@ hilfe:
 # Bitte keine Preise in Euro eintragen, ausser Jörg Bremer sagt es ausdrücklich.
 angebot:
   ueberschrift: "The first session is free."
-  text: "We meet at the studio at Goethestr. 59 or, if you prefer, outdoors at a calisthenics park."
+  text: "We meet at a studio in Berlin-Charlottenburg or, if you prefer, outdoors at a calisthenics park."
   punkte:
     - { was: "Trial session", preis: "free" }
     - { was: "Single session", preis: "price on request" }

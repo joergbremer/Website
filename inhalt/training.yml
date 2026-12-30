@@ -45,7 +45,7 @@ hilfe:
 # Bitte keine Preise in Euro eintragen, ausser Jörg Bremer sagt es ausdrücklich.
 angebot:
   ueberschrift: "Das erste Training ist kostenlos."
-  text: "Wir treffen uns im Studio in der Goethestr. 59 oder, wenn Sie möchten, draußen in einem Calisthenics-Park."
+  text: "Wir treffen uns in einem Studio in Berlin-Charlottenburg oder, wenn Sie möchten, draußen in einem Calisthenics-Park."
   punkte:
     - { was: "Probetraining", preis: "kostenlos" }
     - { was: "Einzelstunde", preis: "Preis nach Absprache" }
