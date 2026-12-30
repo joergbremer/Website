@@ -5,7 +5,7 @@ titel: Impressum
 Angaben gemäß § 5 DDG
 
 Dr. phil. Jörg Bremer  
-Spenerstr.  
+Spenerstraße 3  
 10557 Berlin
 
 ## Kontakt
