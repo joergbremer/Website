@@ -48,7 +48,7 @@ angebot:
   text: "Wir treffen uns in einem Studio in Berlin-Charlottenburg oder, wenn Sie möchten, draußen in einem Calisthenics-Park."
   punkte:
     - { was: "Probetraining", preis: "kostenlos" }
-    - { was: "Einzelstunde", preis: "Preis nach Absprache" }
+    - { was: "Einzelstunde (60 Minuten)", preis: "100 €" }
     - { was: "Zehnerpaket", preis: "Preis nach Absprache" }
     - { was: "Monatspaket ab vier Stunden", preis: "Preis nach Absprache" }
 stimmen:
