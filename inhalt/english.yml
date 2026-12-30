@@ -48,7 +48,7 @@ angebot:
   text: "We meet at a studio in Berlin-Charlottenburg or, if you prefer, outdoors at a calisthenics park."
   punkte:
     - { was: "Trial session", preis: "free" }
-    - { was: "Single session", preis: "price on request" }
+    - { was: "Single session (60 minutes)", preis: "100 €" }
     - { was: "Ten sessions", preis: "price on request" }
     - { was: "Monthly, from four sessions", preis: "price on request" }
 wechsel:
