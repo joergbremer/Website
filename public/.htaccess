@@ -5,6 +5,9 @@ DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# www.joergbremer.com auf die Hauptadresse leiten (Pfad bleibt erhalten)
+RewriteCond %{HTTP_HOST} ^www\.joergbremer\.com$ [NC]
+RewriteRule ^(.*)$ https://joergbremer.com/$1 [R=301,L]
 # Immer https
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
